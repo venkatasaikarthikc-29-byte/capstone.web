@@ -1,4 +1,6 @@
-"""Safety-first symptom flagging. This is not a complete triage protocol."""
+
+"""Emergency warning-sign screening for the CareLens demo."""
+
 RED_FLAGS = {
     "chest_pain": "Chest pain",
     "breathing_difficulty": "Difficulty breathing",
@@ -10,6 +12,12 @@ RED_FLAGS = {
     "severe_allergic_swelling": "Severe swelling of face, lips or tongue"
 }
 
+
 def emergency_flags(selected):
+    """Return the labels for selected emergency warning signs."""
     selected = set(selected or [])
-    return [label for key, label in RED_FLAGS.items() if key in selected]
+    return [
+        label
+        for key, label in RED_FLAGS.items()
+        if key in selected
+    ]
