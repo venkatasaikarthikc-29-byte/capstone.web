@@ -1,0 +1,801 @@
+fever,cough,sore_throat,runny_nose,sneezing,itchy_eyes,headache,nausea,vomiting,diarrhea,stomach_pain,body_ache,fatigue,chills,light_sensitivity,dizziness,rash,joint_pain,loss_of_smell,heartburn,pattern_label
+1,1,0,0,0,0,1,0,1,0,0,1,1,1,0,0,0,0,1,0,Flu-like pattern
+1,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,1,General viral-like pattern
+0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,1,0,0,0,0,Migraine-like pattern
+0,0,0,0,1,0,1,1,0,0,0,0,0,0,1,1,0,0,0,0,Migraine-like pattern
+1,0,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,1,1,Reflux-like pattern
+0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,0,0,0,0,1,1,1,0,0,1,0,1,1,1,0,0,0,0,Migraine-like pattern
+0,0,0,1,1,1,0,0,0,0,0,1,0,0,1,0,0,0,0,0,Allergy-like pattern
+0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,1,1,0,0,Allergy-like pattern
+0,0,0,0,0,0,0,1,1,1,1,0,1,0,1,0,0,0,1,0,Gastrointestinal pattern
+1,1,0,1,0,1,0,1,0,0,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+1,1,0,0,0,0,1,0,1,0,0,1,1,1,0,0,0,0,0,0,Flu-like pattern
+0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,1,0,0,Flu-like pattern
+0,0,0,0,0,0,0,1,1,1,1,0,1,0,0,0,1,0,0,0,Gastrointestinal pattern
+0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+0,1,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,1,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,Allergy-like pattern
+0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,Reflux-like pattern
+0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,Reflux-like pattern
+1,0,0,0,0,0,1,0,0,0,0,1,1,0,0,0,0,0,0,0,Flu-like pattern
+0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+1,1,0,0,0,0,1,0,0,0,0,1,1,0,0,0,0,1,0,0,Flu-like pattern
+1,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,Cold-like pattern
+0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,0,Migraine-like pattern
+1,0,0,0,0,0,1,0,0,0,0,1,1,0,0,0,1,0,0,1,Flu-like pattern
+1,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,Reflux-like pattern
+0,0,0,0,0,1,0,1,1,0,1,0,0,0,1,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+0,0,0,1,1,1,0,0,0,0,0,0,0,1,1,0,0,0,0,0,Allergy-like pattern
+0,1,1,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,0,Migraine-like pattern
+0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,0,0,0,0,0,1,0,1,1,1,0,0,0,0,1,0,0,0,Gastrointestinal pattern
+0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Allergy-like pattern
+0,0,0,0,1,0,0,1,0,0,1,0,1,0,0,0,0,0,1,1,Reflux-like pattern
+0,0,1,0,0,0,1,0,0,0,0,0,0,0,1,1,0,0,0,0,Migraine-like pattern
+0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+0,0,0,1,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,Migraine-like pattern
+0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,1,1,0,0,Allergy-like pattern
+0,0,0,0,0,0,1,0,1,0,0,0,0,0,1,0,0,0,0,0,Migraine-like pattern
+0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,Migraine-like pattern
+1,1,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,Flu-like pattern
+0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,Allergy-like pattern
+0,0,0,0,0,1,0,1,0,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+1,0,0,0,0,0,0,1,0,1,1,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,Cold-like pattern
+0,0,1,0,0,0,0,0,1,0,0,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+0,0,0,1,1,1,0,0,1,0,0,0,0,0,0,0,0,1,0,0,Allergy-like pattern
+1,1,0,0,0,0,1,0,0,0,0,0,0,1,0,1,0,0,0,0,Flu-like pattern
+0,0,0,0,0,1,0,0,1,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,1,1,1,1,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,Cold-like pattern
+0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+1,0,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,Reflux-like pattern
+0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+0,1,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+1,1,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,Flu-like pattern
+1,1,0,0,0,0,1,0,0,0,0,1,0,1,1,0,0,0,0,0,Flu-like pattern
+0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+1,1,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,Flu-like pattern
+0,1,0,0,0,0,1,0,0,0,1,1,1,0,0,0,0,0,0,0,Flu-like pattern
+0,1,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,Cold-like pattern
+0,1,1,0,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,Cold-like pattern
+0,1,0,1,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,Allergy-like pattern
+0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+1,0,0,0,0,0,1,0,0,1,0,1,1,1,0,1,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,1,0,0,0,0,Migraine-like pattern
+0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,1,1,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,Reflux-like pattern
+1,1,0,0,0,0,1,0,0,0,0,1,1,0,0,0,1,1,0,0,Flu-like pattern
+0,0,0,0,0,0,0,1,0,0,0,0,1,0,1,1,0,0,0,0,Migraine-like pattern
+0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+0,0,1,0,0,0,0,0,1,0,0,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+1,0,0,0,0,0,1,0,0,0,0,1,1,0,0,0,0,0,0,1,General viral-like pattern
+0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+1,0,0,0,1,0,0,0,0,0,0,1,1,1,0,0,0,0,1,0,General viral-like pattern
+1,1,0,0,0,0,1,0,0,0,0,1,1,0,0,0,0,0,0,0,Flu-like pattern
+0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,1,0,1,0,Allergy-like pattern
+0,0,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+0,0,0,0,0,0,1,0,0,0,0,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+1,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,Migraine-like pattern
+0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+0,0,1,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,Cold-like pattern
+0,0,0,1,0,1,0,0,1,0,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+1,0,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,1,0,0,0,0,Gastrointestinal pattern
+0,0,0,1,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,Allergy-like pattern
+0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+0,0,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,1,0,0,Flu-like pattern
+1,1,0,0,0,0,1,0,0,0,0,1,1,0,0,0,0,0,0,0,Flu-like pattern
+0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+0,0,0,1,1,0,0,0,0,0,0,0,1,1,0,0,1,0,0,0,Allergy-like pattern
+0,1,1,1,1,1,0,1,0,0,0,1,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,0,0,0,0,0,1,1,0,1,0,0,0,0,0,1,1,0,0,Gastrointestinal pattern
+1,0,0,0,0,0,1,0,0,0,0,0,1,1,0,0,0,0,1,0,General viral-like pattern
+0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+0,0,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+0,1,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,Reflux-like pattern
+0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,0,Migraine-like pattern
+0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,General viral-like pattern
+1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,1,General viral-like pattern
+0,0,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,1,1,1,0,0,1,1,0,1,0,0,0,0,1,0,0,0,Allergy-like pattern
+0,0,0,0,0,0,1,0,0,0,0,1,1,1,0,1,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,Joint-pain pattern
+0,0,0,1,1,1,0,0,0,0,0,0,0,0,1,0,1,0,0,0,Allergy-like pattern
+0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,1,0,0,Joint-pain pattern
+0,1,1,1,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+1,0,0,0,1,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,General viral-like pattern
+0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+1,0,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+1,0,0,0,0,0,0,0,0,1,0,1,1,1,0,0,0,0,0,0,Flu-like pattern
+1,1,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,1,Flu-like pattern
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,1,Migraine-like pattern
+0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,0,1,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,1,0,1,0,0,0,0,0,0,0,1,0,0,1,0,0,0,Allergy-like pattern
+1,1,1,0,0,0,1,0,0,0,0,0,1,1,0,0,0,0,0,0,Flu-like pattern
+0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,1,0,0,0,1,1,0,0,0,0,0,0,1,0,0,0,0,1,Migraine-like pattern
+0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,0,Migraine-like pattern
+0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,0,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,1,Reflux-like pattern
+1,0,0,0,0,0,1,1,0,0,0,0,0,1,1,0,0,0,0,0,General viral-like pattern
+0,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,1,1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,Cold-like pattern
+0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,Migraine-like pattern
+0,0,0,0,0,1,1,1,1,0,0,0,0,0,1,0,0,1,0,0,Migraine-like pattern
+0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Allergy-like pattern
+0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,1,0,0,0,0,Migraine-like pattern
+1,0,0,0,0,0,1,0,0,0,0,1,1,1,1,0,0,0,0,0,Flu-like pattern
+1,0,0,0,0,0,1,0,0,1,1,1,1,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,1,0,0,0,0,0,1,1,0,0,0,0,1,1,1,Joint-pain pattern
+1,1,0,0,1,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,Flu-like pattern
+0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,0,0,0,1,0,0,0,0,1,1,1,0,0,1,0,0,0,Flu-like pattern
+0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,Reflux-like pattern
+0,1,1,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,1,1,0,1,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,Cold-like pattern
+0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+1,0,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,1,Flu-like pattern
+1,0,0,0,0,0,1,0,1,0,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,Allergy-like pattern
+1,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,Flu-like pattern
+1,1,1,1,1,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,Cold-like pattern
+0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+1,0,0,0,1,0,1,0,0,0,0,1,1,1,1,0,0,1,0,0,General viral-like pattern
+1,1,0,0,0,0,1,0,0,0,0,0,1,1,0,0,0,0,0,0,Flu-like pattern
+0,0,0,0,0,0,1,1,1,0,0,0,0,0,1,1,0,0,0,0,Migraine-like pattern
+0,1,0,0,0,0,0,1,1,0,0,1,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,0,0,0,0,1,0,0,1,1,0,0,0,0,0,0,0,1,Reflux-like pattern
+0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,1,Reflux-like pattern
+1,1,0,0,0,0,0,0,0,1,0,1,1,1,0,0,0,0,0,0,Flu-like pattern
+1,0,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+0,0,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,1,Joint-pain pattern
+0,0,0,1,1,1,0,0,0,0,0,0,0,1,0,0,1,0,0,0,Allergy-like pattern
+0,1,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Allergy-like pattern
+0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,0,Migraine-like pattern
+0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,1,1,0,0,0,Allergy-like pattern
+0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,Allergy-like pattern
+1,0,0,0,0,1,1,0,0,0,0,0,1,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,1,1,1,0,0,0,0,1,0,0,1,0,0,1,0,0,0,Allergy-like pattern
+0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+1,1,0,0,0,0,1,0,0,0,0,1,1,0,0,0,0,0,1,0,Flu-like pattern
+0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,1,0,0,0,0,Migraine-like pattern
+0,1,1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,Cold-like pattern
+1,1,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,0,0,0,Flu-like pattern
+0,1,0,0,1,0,0,1,0,0,1,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+0,0,0,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+0,0,0,1,1,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,Allergy-like pattern
+0,0,0,0,1,0,0,0,1,1,1,0,0,0,0,0,0,0,1,0,Gastrointestinal pattern
+1,0,1,0,0,0,1,1,1,0,0,0,0,0,0,1,0,0,0,0,Migraine-like pattern
+1,1,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,Flu-like pattern
+0,0,0,0,0,0,1,1,0,0,1,1,0,1,0,0,0,0,0,1,Reflux-like pattern
+0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,1,0,0,1,Gastrointestinal pattern
+0,0,0,0,0,0,1,0,0,0,0,1,1,0,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,1,Joint-pain pattern
+0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,1,0,0,0,0,Migraine-like pattern
+1,0,0,0,0,0,1,0,0,0,0,1,1,1,0,1,0,0,0,0,General viral-like pattern
+1,1,0,0,0,0,1,0,0,1,0,1,1,1,0,0,0,0,0,0,Flu-like pattern
+0,0,0,0,0,0,1,1,0,0,0,1,0,0,1,1,0,0,0,0,Migraine-like pattern
+0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,0,Migraine-like pattern
+0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,Cold-like pattern
+0,0,0,0,0,0,1,0,0,0,0,0,1,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,1,Reflux-like pattern
+0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,1,0,0,0,Reflux-like pattern
+0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,0,0,0,0,0,Migraine-like pattern
+1,1,0,0,0,0,1,0,0,0,0,0,1,1,1,0,0,0,0,0,Flu-like pattern
+0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,1,Allergy-like pattern
+0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,Reflux-like pattern
+0,0,0,1,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+1,0,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,Joint-pain pattern
+0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+0,0,0,0,0,1,0,1,0,0,0,0,0,0,1,1,0,0,0,0,Migraine-like pattern
+1,1,0,0,0,0,1,1,0,0,0,0,0,1,1,1,0,0,0,0,Migraine-like pattern
+0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+0,0,0,1,1,1,0,0,0,0,0,0,1,0,0,0,1,0,0,0,Allergy-like pattern
+1,0,0,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,1,0,0,0,0,Migraine-like pattern
+1,0,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,1,1,0,1,Reflux-like pattern
+0,0,0,1,0,1,0,0,0,0,0,0,0,1,0,0,1,0,0,0,Allergy-like pattern
+1,1,0,0,0,0,1,0,0,0,0,1,1,0,0,0,0,0,0,0,Flu-like pattern
+0,1,0,0,1,0,1,0,1,0,0,1,1,1,0,0,0,0,0,0,Flu-like pattern
+0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+1,0,0,0,0,0,1,0,1,0,0,1,0,1,0,1,0,0,0,0,General viral-like pattern
+1,1,0,0,0,0,1,0,0,0,1,1,1,1,0,0,0,0,0,0,Flu-like pattern
+0,0,1,1,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,1,0,0,0,0,1,0,1,0,0,1,1,1,0,0,0,0,0,0,Flu-like pattern
+0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,1,0,0,1,Reflux-like pattern
+0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+0,0,0,0,0,0,1,0,0,0,0,1,1,0,0,0,0,1,0,1,Joint-pain pattern
+0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,0,Migraine-like pattern
+1,1,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,Flu-like pattern
+1,1,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,0,Flu-like pattern
+0,0,1,0,1,0,1,0,0,0,0,1,1,1,0,1,0,0,0,0,Flu-like pattern
+1,0,0,1,0,0,0,1,0,1,0,0,0,0,1,1,0,0,0,0,Migraine-like pattern
+0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+1,0,0,0,1,0,1,0,0,0,0,1,1,1,0,0,1,0,0,0,General viral-like pattern
+0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,Joint-pain pattern
+1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+0,0,1,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,1,1,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,1,0,Joint-pain pattern
+0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,1,0,0,Joint-pain pattern
+0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+1,0,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,0,0,0,0,1,0,0,1,1,0,0,0,1,0,0,0,0,1,Reflux-like pattern
+1,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,1,1,0,Joint-pain pattern
+0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+0,1,1,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,0,0,0,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,Reflux-like pattern
+0,0,0,0,0,1,0,1,0,0,0,1,0,0,0,1,0,0,0,0,Migraine-like pattern
+1,1,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,Flu-like pattern
+1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,Joint-pain pattern
+0,0,0,1,1,1,1,0,0,0,1,0,0,1,1,0,1,0,0,1,Allergy-like pattern
+0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,1,0,0,Joint-pain pattern
+0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,0,1,0,0,Joint-pain pattern
+0,0,0,0,1,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,1,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+1,0,0,0,0,0,1,0,0,0,0,1,1,1,0,0,1,0,0,0,General viral-like pattern
+1,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,1,1,0,0,Allergy-like pattern
+1,0,0,1,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,Flu-like pattern
+0,0,1,1,1,1,0,0,0,0,1,0,0,1,0,0,1,0,0,0,Allergy-like pattern
+0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+0,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,1,0,1,0,0,Joint-pain pattern
+0,0,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+0,0,1,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+0,1,1,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,1,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,0,0,0,1,0,0,0,0,0,1,1,0,0,0,0,1,0,General viral-like pattern
+0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,1,0,0,0,0,Migraine-like pattern
+0,0,0,0,0,0,0,1,1,1,1,1,0,0,0,0,0,1,0,0,Gastrointestinal pattern
+0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+0,0,0,1,0,0,1,0,0,0,0,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+0,1,0,0,0,1,1,0,0,0,0,1,1,1,0,0,0,0,0,0,Flu-like pattern
+0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,Joint-pain pattern
+0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+1,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,0,Migraine-like pattern
+0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+1,1,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,Flu-like pattern
+1,0,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,1,1,1,0,0,1,0,0,0,0,1,0,1,1,0,0,0,Allergy-like pattern
+0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,0,Migraine-like pattern
+0,0,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,Flu-like pattern
+0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Cold-like pattern
+1,1,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,Flu-like pattern
+1,0,0,0,0,0,1,0,0,0,0,1,1,0,0,1,0,0,0,0,General viral-like pattern
+1,1,0,0,0,0,1,0,0,0,0,1,1,0,0,0,0,0,0,1,Flu-like pattern
+0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+0,0,1,0,0,0,0,1,0,0,1,0,0,0,1,0,0,0,0,1,Reflux-like pattern
+0,0,0,1,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+0,0,0,0,0,0,0,1,0,0,0,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+0,0,0,0,0,0,0,0,1,1,1,0,1,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,Joint-pain pattern
+0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,1,0,0,0,Gastrointestinal pattern
+1,0,0,0,0,0,1,0,0,0,1,1,0,1,0,0,0,0,0,0,General viral-like pattern
+1,1,0,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,Flu-like pattern
+0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,0,1,0,0,Joint-pain pattern
+1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,Reflux-like pattern
+1,1,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,Flu-like pattern
+1,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,1,0,1,0,Allergy-like pattern
+0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,Joint-pain pattern
+0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,Reflux-like pattern
+1,0,0,1,0,0,0,0,0,1,0,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+0,0,0,1,1,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,Reflux-like pattern
+0,1,1,1,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+1,1,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,Flu-like pattern
+1,1,0,0,0,0,1,0,0,0,0,1,1,0,0,0,0,0,0,0,Flu-like pattern
+0,0,0,1,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,1,1,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,1,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+0,0,0,0,0,0,0,1,1,0,1,1,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,0,0,0,1,1,0,0,0,1,0,1,0,0,0,0,0,0,Migraine-like pattern
+0,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,0,1,0,1,0,0,0,0,0,0,1,0,0,0,1,0,0,0,Allergy-like pattern
+0,0,0,1,0,0,0,1,1,0,1,1,0,0,0,1,0,0,0,0,Gastrointestinal pattern
+0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,Joint-pain pattern
+0,0,0,0,1,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,Joint-pain pattern
+0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,Allergy-like pattern
+0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+0,0,0,0,0,0,1,1,1,1,0,0,0,0,1,0,0,0,0,0,Gastrointestinal pattern
+0,1,0,1,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+0,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,1,Cold-like pattern
+0,1,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,0,Migraine-like pattern
+1,1,0,1,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,Cold-like pattern
+0,1,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,Flu-like pattern
+0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,Cold-like pattern
+1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,1,0,General viral-like pattern
+0,0,1,0,0,0,0,1,0,1,1,0,0,0,1,0,1,0,0,0,Gastrointestinal pattern
+1,0,0,1,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,1,0,1,0,1,Migraine-like pattern
+1,0,0,0,0,0,1,0,0,0,1,1,0,0,0,0,0,0,0,0,General viral-like pattern
+0,1,0,0,0,0,1,1,0,0,0,0,0,1,1,1,0,0,0,0,Migraine-like pattern
+0,0,0,1,1,1,0,1,0,0,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+0,1,1,1,1,0,0,0,1,1,0,0,0,0,0,0,0,1,0,0,Cold-like pattern
+0,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,1,1,0,0,0,Allergy-like pattern
+0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,1,0,Gastrointestinal pattern
+0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+1,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,0,0,0,0,0,1,0,0,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+0,1,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+1,1,0,0,0,1,1,0,0,0,0,1,1,1,1,0,0,0,0,0,Flu-like pattern
+1,1,0,0,0,0,1,0,0,0,0,1,1,1,0,1,0,1,0,0,General viral-like pattern
+0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+1,0,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,0,Flu-like pattern
+0,1,1,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,1,0,0,0,0,0,0,0,1,1,0,1,0,0,1,0,0,Joint-pain pattern
+1,1,1,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,Flu-like pattern
+1,0,0,1,1,1,0,0,0,0,0,0,1,0,1,0,1,0,0,0,Allergy-like pattern
+1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,1,1,0,0,0,1,0,0,1,1,0,0,0,0,0,0,0,1,Reflux-like pattern
+0,0,1,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,0,Migraine-like pattern
+0,0,0,0,0,0,1,1,0,0,1,0,0,0,1,1,0,0,0,0,Migraine-like pattern
+0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,Joint-pain pattern
+0,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,Cold-like pattern
+0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+0,0,0,0,0,1,0,1,0,0,1,0,0,0,0,0,0,0,1,1,Reflux-like pattern
+1,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+0,1,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,1,Migraine-like pattern
+0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,1,Reflux-like pattern
+1,0,1,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,General viral-like pattern
+0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,Joint-pain pattern
+0,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+0,1,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,Flu-like pattern
+0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,1,0,Joint-pain pattern
+0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,1,1,0,0,Allergy-like pattern
+0,1,1,1,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,Cold-like pattern
+0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,1,Allergy-like pattern
+0,0,0,0,1,0,1,1,0,0,0,1,0,0,1,1,0,0,0,0,Migraine-like pattern
+0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,1,0,0,Joint-pain pattern
+0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+0,1,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,Flu-like pattern
+1,1,0,0,0,0,1,0,0,0,0,0,1,1,0,0,0,0,0,0,Flu-like pattern
+1,1,0,1,0,0,0,0,0,0,0,0,1,1,0,1,0,0,0,0,Flu-like pattern
+0,0,0,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,Cold-like pattern
+0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,0,1,0,0,0,Gastrointestinal pattern
+0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Allergy-like pattern
+0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+1,1,0,0,0,0,1,0,1,0,0,1,1,1,1,0,0,0,0,0,Flu-like pattern
+1,0,1,0,0,0,0,0,0,0,1,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+1,1,0,0,0,0,1,0,0,0,0,1,1,0,0,0,0,0,0,0,Flu-like pattern
+0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,0,0,0,0,0,Migraine-like pattern
+0,1,0,0,0,1,1,0,0,1,0,0,1,1,0,0,0,0,0,0,Flu-like pattern
+1,0,0,0,1,0,1,1,0,0,0,1,1,0,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+1,0,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,1,0,General viral-like pattern
+0,0,0,0,0,0,1,1,0,0,1,0,0,0,1,1,0,0,0,1,Migraine-like pattern
+1,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,0,0,0,0,Flu-like pattern
+0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,Cold-like pattern
+0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,0,0,0,0,0,Migraine-like pattern
+0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,1,Reflux-like pattern
+1,1,0,0,0,0,1,0,0,0,0,1,1,0,0,0,0,0,1,0,Flu-like pattern
+0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,Cold-like pattern
+1,1,0,0,0,0,1,0,0,0,0,0,1,1,0,1,0,0,0,0,Flu-like pattern
+1,0,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+0,1,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,Joint-pain pattern
+0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Joint-pain pattern
+0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+1,0,0,0,0,0,1,0,1,0,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,Cold-like pattern
+0,0,0,0,0,0,1,1,0,1,0,0,0,0,1,1,0,0,0,0,Migraine-like pattern
+1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,1,Reflux-like pattern
+1,0,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,Joint-pain pattern
+1,1,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,0,Flu-like pattern
+0,0,0,0,0,0,1,0,1,1,0,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,0,0,0,1,0,0,0,0,0,1,1,0,0,0,0,0,0,General viral-like pattern
+0,1,1,0,0,0,1,0,0,1,0,0,0,0,1,1,0,0,0,0,Migraine-like pattern
+1,0,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,1,General viral-like pattern
+1,1,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,1,0,Flu-like pattern
+0,0,1,1,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+1,0,0,0,1,0,1,0,0,0,0,1,0,1,1,0,0,0,0,0,General viral-like pattern
+0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,Reflux-like pattern
+1,0,0,0,1,0,1,0,0,0,0,1,1,1,1,0,0,1,0,0,General viral-like pattern
+1,0,0,0,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,0,1,0,0,1,0,0,0,1,0,1,0,1,1,Reflux-like pattern
+0,0,0,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,Reflux-like pattern
+0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,Reflux-like pattern
+1,0,0,1,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,Flu-like pattern
+1,0,0,0,0,1,1,0,0,0,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,1,1,0,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+1,0,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,1,0,1,0,0,1,0,0,0,0,0,0,0,0,0,Reflux-like pattern
+0,0,0,1,1,1,0,1,0,0,0,1,0,0,0,0,1,0,0,0,Allergy-like pattern
+0,0,0,0,0,1,0,1,1,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,0,Migraine-like pattern
+0,1,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,1,1,Cold-like pattern
+1,1,0,0,0,1,1,0,0,1,0,1,1,1,0,0,0,0,0,0,Flu-like pattern
+0,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+1,0,0,0,0,1,1,0,0,0,0,1,0,1,1,0,0,0,0,0,General viral-like pattern
+1,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,1,0,1,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+1,0,1,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,1,0,1,1,0,1,0,0,0,1,1,0,0,0,0,Migraine-like pattern
+0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,0,Migraine-like pattern
+0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,1,0,0,Gastrointestinal pattern
+0,1,1,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,Cold-like pattern
+0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,1,0,0,0,Gastrointestinal pattern
+0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,1,0,1,0,Allergy-like pattern
+0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,Reflux-like pattern
+1,0,0,1,0,1,0,0,0,0,0,1,0,0,1,0,1,0,0,0,Allergy-like pattern
+0,1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,0,0,0,0,0,1,1,0,1,1,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,0,1,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,Reflux-like pattern
+0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,Reflux-like pattern
+1,0,0,0,1,0,0,1,1,1,1,0,0,0,0,0,0,1,0,0,Gastrointestinal pattern
+0,0,0,0,1,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,1,0,1,0,0,0,0,0,0,0,1,0,0,1,0,0,0,Allergy-like pattern
+0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,0,Migraine-like pattern
+0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,1,0,0,0,0,Migraine-like pattern
+1,1,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,1,Flu-like pattern
+0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,Reflux-like pattern
+0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+1,1,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,1,0,0,Flu-like pattern
+1,0,1,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,0,Migraine-like pattern
+0,0,0,0,0,0,0,1,0,0,1,0,1,0,0,0,0,0,0,1,Reflux-like pattern
+0,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,Cold-like pattern
+0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,1,0,Joint-pain pattern
+0,0,0,0,0,1,0,1,1,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,1,1,1,0,1,0,1,0,0,1,0,0,0,0,0,0,0,0,0,Cold-like pattern
+1,0,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+1,0,0,0,0,1,1,0,0,0,0,1,0,1,0,0,0,0,0,0,General viral-like pattern
+1,1,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,1,Flu-like pattern
+0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,0,Migraine-like pattern
+0,1,1,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,0,0,0,0,0,1,0,0,1,0,0,1,0,0,0,0,0,1,Reflux-like pattern
+0,1,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,0,0,0,0,0,Migraine-like pattern
+0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+0,0,0,0,1,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,Allergy-like pattern
+1,0,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,1,General viral-like pattern
+0,0,0,1,1,0,0,0,0,1,1,0,0,0,0,0,0,0,1,0,Cold-like pattern
+0,0,1,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,Cold-like pattern
+0,0,0,1,1,1,0,0,0,1,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+1,0,0,0,0,0,1,0,0,0,0,1,1,0,1,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+0,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,Reflux-like pattern
+0,0,0,0,1,1,0,0,0,1,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+1,1,0,1,0,0,1,0,0,1,0,1,1,1,0,1,0,0,0,0,Flu-like pattern
+0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,1,1,0,0,0,Allergy-like pattern
+0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,Joint-pain pattern
+0,0,1,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,0,1,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,Reflux-like pattern
+1,0,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,1,0,Migraine-like pattern
+1,0,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,Joint-pain pattern
+0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+1,0,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+1,0,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+0,0,1,0,0,0,0,0,0,0,0,1,1,0,0,0,1,1,0,0,Joint-pain pattern
+0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+1,1,0,0,0,0,1,0,0,0,1,1,0,1,0,0,0,0,0,0,Flu-like pattern
+1,1,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,1,Flu-like pattern
+0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,1,0,1,0,Allergy-like pattern
+0,1,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+1,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,Flu-like pattern
+0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+0,0,0,0,0,0,1,1,0,0,0,1,0,0,1,1,0,0,0,0,Migraine-like pattern
+0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,0,0,0,0,0,Migraine-like pattern
+1,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,Flu-like pattern
+0,0,0,0,0,0,0,0,1,1,1,0,1,0,1,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,1,Migraine-like pattern
+1,0,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,1,0,0,0,0,Migraine-like pattern
+0,0,0,0,0,1,0,1,0,0,1,0,0,0,1,0,1,0,0,0,Reflux-like pattern
+0,0,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+0,0,0,1,1,1,0,0,1,0,1,0,1,0,0,0,1,0,0,0,Allergy-like pattern
+0,0,0,0,0,0,1,1,0,1,0,0,0,0,0,1,0,0,0,0,Migraine-like pattern
+0,0,0,0,1,0,0,0,0,1,0,0,1,1,0,0,0,0,0,0,General viral-like pattern
+1,1,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,0,Flu-like pattern
+1,0,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,1,Flu-like pattern
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,Migraine-like pattern
+0,0,1,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+1,1,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,Flu-like pattern
+1,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+0,0,0,1,1,1,0,0,1,0,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+1,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,1,0,0,General viral-like pattern
+0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Allergy-like pattern
+1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+1,0,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,Flu-like pattern
+0,0,0,0,0,0,1,0,0,0,0,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,1,0,0,1,Reflux-like pattern
+0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,Migraine-like pattern
+0,0,1,0,0,0,0,1,0,0,0,1,0,1,0,0,0,0,0,1,General viral-like pattern
+0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,Joint-pain pattern
+1,1,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,Flu-like pattern
+1,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,Joint-pain pattern
+0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Allergy-like pattern
+0,0,0,0,0,0,0,1,0,0,0,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+0,0,0,1,1,1,0,0,0,0,0,0,0,1,0,0,1,0,0,0,Allergy-like pattern
+1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,0,1,0,0,1,0,0,1,0,0,0,1,0,1,Reflux-like pattern
+0,1,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,Joint-pain pattern
+0,0,1,0,0,0,0,0,1,1,0,1,0,0,0,0,0,1,0,0,Joint-pain pattern
+1,0,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,1,0,General viral-like pattern
+0,0,0,0,0,0,1,1,1,0,0,0,1,0,0,1,0,0,0,0,Migraine-like pattern
+0,0,0,0,0,0,1,1,1,0,0,0,0,1,1,0,0,0,0,0,Migraine-like pattern
+0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,1,0,0,0,1,Reflux-like pattern
+0,1,0,1,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,1,0,1,1,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,Cold-like pattern
+1,0,0,0,0,0,0,0,0,1,0,1,1,0,0,1,0,1,1,1,Joint-pain pattern
+0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,0,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,Allergy-like pattern
+1,0,0,0,0,0,1,0,0,0,0,1,1,0,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,1,1,1,0,0,0,0,0,0,0,1,0,1,1,0,0,0,Allergy-like pattern
+1,0,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,Flu-like pattern
+0,0,0,1,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,Allergy-like pattern
+0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,1,0,0,Joint-pain pattern
+1,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,1,1,0,0,Joint-pain pattern
+1,1,0,0,1,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,Flu-like pattern
+0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,1,Gastrointestinal pattern
+0,1,0,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,Cold-like pattern
+1,0,0,0,0,0,0,1,0,0,0,0,1,0,1,1,0,0,0,0,Migraine-like pattern
+1,1,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,1,Flu-like pattern
+1,0,1,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,Flu-like pattern
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,Joint-pain pattern
+0,0,0,1,1,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,Allergy-like pattern
+0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,1,1,0,0,0,Migraine-like pattern
+1,0,0,0,0,0,1,0,0,1,0,1,0,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,Reflux-like pattern
+1,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,0,0,0,0,1,0,0,0,1,0,0,1,1,0,0,0,0,Migraine-like pattern
+0,0,0,1,1,0,0,0,0,0,0,0,1,1,0,0,1,0,0,1,Allergy-like pattern
+1,0,0,0,1,0,1,0,0,1,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+0,0,1,0,1,0,0,1,0,0,1,0,0,0,0,1,0,1,0,1,Reflux-like pattern
+1,0,0,0,0,0,0,0,0,1,0,1,1,0,0,1,0,1,0,1,Joint-pain pattern
+1,1,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,1,Flu-like pattern
+1,0,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,1,General viral-like pattern
+0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,Cold-like pattern
+0,0,1,1,1,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,Cold-like pattern
+0,0,0,0,0,0,1,1,0,0,0,0,0,1,1,1,0,0,0,0,Migraine-like pattern
+0,0,1,0,1,1,1,0,0,0,0,0,1,0,0,0,0,1,0,0,Cold-like pattern
+1,0,0,0,0,0,1,0,0,0,0,0,1,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+0,0,0,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,1,0,0,0,0,Migraine-like pattern
+1,0,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,1,General viral-like pattern
+0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,Allergy-like pattern
+0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Allergy-like pattern
+0,1,1,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,Cold-like pattern
+1,1,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,1,Flu-like pattern
+0,1,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,1,Gastrointestinal pattern
+1,1,0,0,0,0,1,1,0,0,0,1,1,0,0,0,0,0,0,0,Flu-like pattern
+1,0,0,0,0,0,1,1,1,0,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,Reflux-like pattern
+0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,Reflux-like pattern
+0,0,0,1,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,Flu-like pattern
+0,0,0,1,1,1,0,0,0,0,0,1,0,1,0,0,1,0,0,0,Allergy-like pattern
+0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,1,1,0,0,Allergy-like pattern
+0,0,0,1,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+0,0,0,0,1,0,1,0,0,1,0,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+0,0,0,0,0,0,1,1,1,0,0,0,0,0,1,0,0,0,0,0,Migraine-like pattern
+1,1,0,0,0,0,1,0,0,0,1,0,1,1,0,0,0,0,0,0,Flu-like pattern
+0,0,0,0,1,0,0,1,1,0,1,0,1,0,0,0,0,0,0,1,Reflux-like pattern
+0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+1,0,0,0,0,0,1,0,0,0,0,1,1,1,0,0,1,0,0,0,General viral-like pattern
+0,0,0,1,1,1,0,0,0,0,0,0,1,0,0,0,1,1,0,0,Allergy-like pattern
+1,0,0,0,1,0,0,1,0,0,0,1,1,1,0,1,0,0,0,0,General viral-like pattern
+0,0,0,0,1,0,0,1,0,0,1,0,0,0,1,0,0,0,0,1,Reflux-like pattern
+0,0,0,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,0,1,Gastrointestinal pattern
+0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,Joint-pain pattern
+0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,1,1,1,0,0,0,0,0,0,0,1,0,0,1,0,0,0,Allergy-like pattern
+0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,1,0,0,0,Gastrointestinal pattern
+0,1,0,1,0,1,0,0,0,0,1,0,0,1,0,0,1,0,0,0,Allergy-like pattern
+0,0,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+0,0,0,0,0,0,0,1,0,0,1,0,1,0,0,1,1,0,0,1,Reflux-like pattern
+0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,Joint-pain pattern
+0,0,0,0,1,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,Allergy-like pattern
+0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,0,1,0,0,1,0,0,0,1,1,1,0,0,0,Migraine-like pattern
+1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,1,0,General viral-like pattern
+0,0,1,0,0,0,0,1,0,0,1,0,0,0,0,0,0,1,0,0,Reflux-like pattern
+0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,1,0,Migraine-like pattern
+0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,1,0,0,1,Reflux-like pattern
+1,0,1,0,0,0,1,0,0,0,0,1,1,1,0,0,1,0,0,0,General viral-like pattern
+0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Allergy-like pattern
+0,0,0,0,0,0,0,1,1,1,1,0,0,1,0,1,0,0,0,0,Gastrointestinal pattern
+0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,0,Migraine-like pattern
+1,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,0,Migraine-like pattern
+0,0,0,0,1,1,0,0,1,0,0,0,0,0,1,0,1,0,0,0,Allergy-like pattern
+0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,Joint-pain pattern
+1,1,0,1,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+1,0,0,0,0,0,1,0,0,0,0,1,1,1,0,1,0,0,0,0,Flu-like pattern
+0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+0,0,1,0,0,0,0,1,0,0,0,1,0,0,0,0,0,1,1,1,Joint-pain pattern
+1,0,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,1,0,General viral-like pattern
+0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,1,Migraine-like pattern
+0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,Allergy-like pattern
+0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Allergy-like pattern
+0,0,0,0,0,0,1,1,0,1,0,0,0,0,0,1,0,0,0,0,Migraine-like pattern
+1,1,0,0,0,1,1,0,0,0,1,0,1,1,0,0,0,0,0,0,Flu-like pattern
+1,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,1,1,1,1,Allergy-like pattern
+0,1,1,1,1,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,Cold-like pattern
+0,1,0,0,0,0,1,0,0,0,0,1,1,0,0,0,1,0,1,0,Flu-like pattern
+1,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,Cold-like pattern
+1,0,1,0,0,0,1,0,0,0,0,1,1,0,0,0,0,1,0,0,General viral-like pattern
+1,0,0,0,0,0,1,0,0,0,0,0,1,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+1,0,0,0,0,0,0,1,0,0,0,1,1,1,0,0,1,0,0,0,General viral-like pattern
+0,0,0,0,0,1,0,1,1,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+1,0,0,1,0,0,1,0,0,0,0,1,0,1,1,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,Flu-like pattern
+0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,0,0,0,0,0,1,0,0,1,0,1,1,0,0,0,0,0,0,Reflux-like pattern
+0,1,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,Flu-like pattern
+0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+1,1,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0,0,0,0,Flu-like pattern
+1,0,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,0,General viral-like pattern
+1,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,1,0,1,Flu-like pattern
+0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+1,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,1,0,0,1,0,1,0,0,1,1,0,0,0,0,0,0,0,1,Reflux-like pattern
+0,0,1,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,Reflux-like pattern
+0,0,0,0,1,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+1,0,0,1,0,0,1,0,0,1,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,1,1,1,0,0,1,0,0,1,1,0,0,0,0,Migraine-like pattern
+0,0,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,0,Flu-like pattern
+0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,Joint-pain pattern
+1,0,0,0,1,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+0,1,0,1,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,1,Flu-like pattern
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+0,1,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,1,0,1,Joint-pain pattern
+1,0,0,0,0,0,1,0,0,0,0,0,1,1,0,0,0,0,0,0,Flu-like pattern
+0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,1,0,0,0,0,Migraine-like pattern
+0,0,0,0,0,0,1,1,0,1,0,0,0,0,1,1,0,0,0,0,Migraine-like pattern
+1,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,Migraine-like pattern
+0,0,0,0,0,0,0,0,1,0,1,0,0,0,1,0,0,0,0,0,Gastrointestinal pattern
+1,1,0,0,0,0,1,0,0,0,0,1,0,1,1,0,0,0,0,0,Flu-like pattern
+1,0,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,0,1,0,0,1,0,0,0,1,0,1,1,0,1,Reflux-like pattern
+0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,1,0,0,0,0,Migraine-like pattern
+1,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+1,0,0,0,0,0,1,1,0,0,0,1,1,1,0,1,0,0,0,0,Flu-like pattern
+0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,Joint-pain pattern
+0,0,0,0,1,0,0,0,0,0,0,1,1,0,0,0,0,1,0,1,Joint-pain pattern
+0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+0,0,0,0,0,0,1,1,0,0,0,1,0,0,1,0,0,0,0,0,Migraine-like pattern
+1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,1,0,Joint-pain pattern
+1,1,0,0,1,0,1,1,0,0,0,1,1,1,0,0,0,0,0,0,Flu-like pattern
+0,0,0,1,0,0,0,1,0,0,1,0,0,0,0,0,0,1,0,1,Reflux-like pattern
+0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,1,0,0,0,Migraine-like pattern
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,Joint-pain pattern
+1,0,0,0,0,0,1,0,0,0,0,1,1,1,1,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,1,0,1,Joint-pain pattern
+0,0,0,0,0,1,1,1,0,0,0,0,0,0,1,1,0,0,0,0,Migraine-like pattern
+0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,Cold-like pattern
+0,1,0,1,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,1,1,1,0,0,0,1,0,1,1,0,0,0,0,0,0,1,1,0,Gastrointestinal pattern
+0,0,1,0,0,0,0,1,1,0,1,0,0,0,1,0,0,0,0,1,Reflux-like pattern
+1,0,1,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,1,0,0,0,1,1,1,0,0,0,0,1,1,0,Joint-pain pattern
+0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,1,0,0,1,0,Joint-pain pattern
+0,1,1,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,Cold-like pattern
+0,0,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,1,General viral-like pattern
+0,0,0,0,1,0,0,0,1,1,1,1,0,0,1,0,0,0,0,0,Gastrointestinal pattern
+1,1,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,Flu-like pattern
+0,0,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,1,0,0,General viral-like pattern
+0,1,0,0,0,0,1,0,0,0,0,0,1,1,0,0,0,0,0,0,Flu-like pattern
+0,1,1,0,0,0,0,0,0,0,1,0,1,0,0,0,0,1,0,0,Joint-pain pattern
+1,1,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0,0,0,Flu-like pattern
+1,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,1,0,0,0,Allergy-like pattern
+0,0,0,0,0,0,0,1,0,0,0,0,0,1,1,0,0,0,0,0,Migraine-like pattern
+1,1,0,0,0,0,1,0,0,0,0,0,1,1,0,0,0,0,1,0,Flu-like pattern
+0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+1,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+0,1,0,0,0,0,1,0,0,0,0,1,1,0,0,0,0,0,0,0,General viral-like pattern
+1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,Cold-like pattern
+0,0,1,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+0,0,0,0,0,1,1,0,0,0,1,1,1,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,Joint-pain pattern
+0,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Cold-like pattern
+1,0,0,1,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,1,0,0,0,1,Migraine-like pattern
+1,0,0,0,1,0,0,1,0,0,0,1,1,1,0,0,0,0,0,0,General viral-like pattern
+0,0,0,0,1,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,0,0,0,1,1,0,0,1,1,0,0,0,0,0,0,0,1,Reflux-like pattern
+0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,Cold-like pattern
+0,0,0,1,1,1,0,0,0,0,0,1,0,0,1,0,1,0,0,0,Allergy-like pattern
+0,0,0,0,0,0,0,1,0,0,0,1,1,0,0,0,0,1,0,0,Joint-pain pattern
+0,0,0,1,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,Allergy-like pattern
+0,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Cold-like pattern
+0,0,0,1,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,Gastrointestinal pattern
+1,0,0,0,0,0,1,0,0,0,0,1,1,1,0,1,0,0,0,0,Flu-like pattern
+0,0,0,0,0,1,0,0,1,0,0,1,1,0,0,0,0,0,0,0,Joint-pain pattern
+1,1,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,0,Flu-like pattern
+0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,1,0,0,1,Gastrointestinal pattern
+1,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,General viral-like pattern

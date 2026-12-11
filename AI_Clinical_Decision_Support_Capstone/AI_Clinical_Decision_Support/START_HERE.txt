@@ -1,0 +1,20 @@
+CARE LENS - START HERE
+
+1) Extract this ZIP.
+2) Open the extracted folder in VS Code.
+3) Open terminal in this folder.
+4) Windows:
+   py -m venv .venv
+   .venv\Scripts\activate
+   py -m pip install -r requirements.txt
+   py train_model.py
+   py -m streamlit run app.py
+
+The demo CSV is already included. You can regenerate it with:
+   py generate_dataset.py
+
+For Supabase login and history, configure .env using .env.example
+and run supabase_schema.sql in the Supabase SQL Editor.
+
+Read README.md before presenting. The included synthetic dataset and
+model are NOT clinically valid and must never be used for diagnosis.
