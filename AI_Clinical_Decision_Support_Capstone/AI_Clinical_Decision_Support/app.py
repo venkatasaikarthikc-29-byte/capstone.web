@@ -1,13 +1,11 @@
 
-import os
 from pathlib import Path
-
-import joblib
-import pandas as pd
 import streamlit as st
 
 from safety import emergency_flags, RED_FLAGS
 from report import make_pdf
+from rule_engine import generate_suggestions
+
 from supabase_client import (
     get_supabase,
     restore_session,
@@ -20,11 +18,8 @@ from supabase_client import (
 # PAGE CONFIGURATION
 # =====================================================
 
-ROOT = Path(__file__).parent
-MODEL_PATH = ROOT / "models" / "symptom_pattern_model.joblib"
-
 st.set_page_config(
-    page_title="CareLens | AI Study Capstone",
+    page_title="CareLens | Student Capstone",
     page_icon="🩺",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -132,38 +127,18 @@ st.markdown("""
 <div class="hero">
     <h1>🩺 CareLens</h1>
     <p>
-        AI-assisted symptom pattern exploration ·
+        Rule-based symptom guidance ·
         Student capstone demonstration
     </p>
 </div>
 """, unsafe_allow_html=True)
 
 st.warning(
-    "EDUCATIONAL DEMO ONLY — This application is not a medical device. "
+    "EDUCATIONAL DEMO ONLY — CareLens is not a medical device. "
     "It cannot diagnose, rule out, or treat disease. "
-    "The model is trained on synthetic data and is not clinically validated. "
+    "Its predefined rules provide general educational messages only. "
     "Never use its output to make healthcare decisions."
 )
-
-
-# =====================================================
-# LOAD ML MODEL
-# =====================================================
-
-@st.cache_resource
-def load_model():
-    if not MODEL_PATH.exists():
-        return None
-
-    return joblib.load(MODEL_PATH)
-
-
-try:
-    model = load_model()
-    model_error = None
-except Exception as e:
-    model = None
-    model_error = str(e)
 
 
 # =====================================================
@@ -177,18 +152,25 @@ if supabase is not None:
         st.session_state.access_token
         and st.session_state.refresh_token
     ):
-        restored_session = restore_session(
-            supabase,
-            st.session_state.access_token,
-            st.session_state.refresh_token
-        )
+        try:
+            restored_session = restore_session(
+                supabase,
+                st.session_state.access_token,
+                st.session_state.refresh_token
+            )
 
-        if restored_session:
-            st.session_state.user_id = restored_session.user.id
-            st.session_state.user_email = restored_session.user.email
-            st.session_state.access_token = restored_session.access_token
-            st.session_state.refresh_token = restored_session.refresh_token
-        else:
+            if restored_session:
+                st.session_state.user_id = restored_session.user.id
+                st.session_state.user_email = restored_session.user.email
+                st.session_state.access_token = restored_session.access_token
+                st.session_state.refresh_token = restored_session.refresh_token
+            else:
+                st.session_state.user_id = None
+                st.session_state.user_email = None
+                st.session_state.access_token = None
+                st.session_state.refresh_token = None
+
+        except Exception:
             st.session_state.user_id = None
             st.session_state.user_email = None
             st.session_state.access_token = None
@@ -401,7 +383,7 @@ if page == "Symptom Checker":
     st.markdown(
         "If any of the following are happening now, "
         "seek emergency medical help immediately. "
-        "Do not wait for a model result."
+        "Do not wait for an application result."
     )
 
     red_selected = st.multiselect(
@@ -422,7 +404,7 @@ if page == "Symptom Checker":
     st.divider()
 
     # -------------------------------------------------
-    # MODEL ASSESSMENT
+    # RULE-BASED ASSESSMENT
     # -------------------------------------------------
 
     if st.button(
@@ -441,47 +423,19 @@ if page == "Symptom Checker":
 
             st.error(
                 "Assessment stopped: emergency warning signs "
-                "take priority over model output."
+                "take priority over normal guidance."
             )
 
         elif not selected:
 
             st.warning("Please select at least one symptom.")
 
-        elif model is None:
-
-            if model_error:
-                st.error(f"Could not load ML model: {model_error}")
-            else:
-                st.error(
-                    "ML model not found. Please generate and upload "
-                    "the model files first."
-                )
-
         else:
 
             try:
 
-                # Prepare model input.
-                row = pd.DataFrame(
-                    [[int(s in selected) for s in SYMPTOMS]],
-                    columns=SYMPTOMS
-                )
-
-                # Generate synthetic demonstration pattern scores.
-                probs = model.predict_proba(row)[0]
-                classes = model.named_steps["classifier"].classes_
-
-                ranked = sorted(
-                    zip(classes, probs),
-                    key=lambda x: x[1],
-                    reverse=True
-                )[:3]
-
-                suggestions = [
-                    (str(name), float(score))
-                    for name, score in ranked
-                ]
+                # Generate rule-based educational guidance
+                suggestions = generate_suggestions(selected)
 
                 st.session_state.last_result = {
                     "symptoms": selected,
@@ -511,19 +465,11 @@ if page == "Symptom Checker":
 
                     try:
 
-                        suggestion_records = [
-                            {
-                                "pattern": name,
-                                "score": score
-                            }
-                            for name, score in suggestions
-                        ]
-
                         save_assessment(
                             supabase,
                             st.session_state.user_id,
                             selected,
-                            suggestion_records,
+                            suggestions,
                             []
                         )
 
@@ -538,12 +484,12 @@ if page == "Symptom Checker":
                         )
 
                 st.success(
-                    "Demonstration assessment completed!"
+                    "Rule-based demonstration completed!"
                 )
 
             except Exception as e:
 
-                st.error(f"Model prediction error: {e}")
+                st.error(f"Assessment error: {e}")
 
     # -------------------------------------------------
     # ASSESSMENT OUTPUT
@@ -559,28 +505,21 @@ if page == "Symptom Checker":
         if result["flags"]:
 
             st.error(
-                "No model suggestions were generated because "
+                "No normal guidance was generated because "
                 "emergency warning signs were selected."
             )
+
+            st.write("Warning signs:", ", ".join(result["flags"]))
 
         elif result["suggestions"]:
 
             st.info(
-                "These are synthetic-data pattern scores, "
-                "not disease probabilities or diagnoses."
+                "These messages are generated using predefined rules. "
+                "They are not ML predictions, diagnoses, or disease probabilities."
             )
 
-            for name, score in result["suggestions"]:
-
-                st.write(f"**{name}**")
-
-                st.progress(
-                    min(max(score, 0.0), 1.0)
-                )
-
-                st.caption(
-                    f"Demonstration model score: {score:.1%}"
-                )
+            for suggestion in result["suggestions"]:
+                st.write("•", suggestion)
 
             st.markdown(
                 "**Selected symptom inputs:** "
@@ -592,9 +531,9 @@ if page == "Symptom Checker":
 
             st.markdown("""
             <div class="warning-note">
-                <b>Important:</b> This model is not clinically validated.
-                Discuss persistent, worsening, or concerning symptoms
-                with a qualified healthcare professional.
+                <b>Important:</b> This application is not clinically
+                validated. Discuss persistent, worsening, or concerning
+                symptoms with a qualified healthcare professional.
             </div>
             """, unsafe_allow_html=True)
 
@@ -670,7 +609,7 @@ elif page == "Assessment History":
                         )
 
                         st.write(
-                            "Suggestions:",
+                            "Guidance:",
                             item.get("suggestions") or []
                         )
 
@@ -701,35 +640,31 @@ else:
     st.markdown("""
 ### Project Overview
 
-CareLens is a student capstone demonstration combining
-machine learning, Python, Streamlit and Supabase.
+CareLens is a student capstone demonstration built
+using Python, Streamlit and Supabase.
 
 ### Technology Stack
 
 - Python
 - Streamlit
-- Pandas
-- Scikit-learn
-- Random Forest Classifier
+- Rule-Based Guidance Engine
 - Supabase Authentication
 - Supabase PostgreSQL
-- ReportLab PDF generation
+- ReportLab PDF Generation
 
-### Machine Learning
+### Assessment Method
 
-The application uses a Random Forest classifier trained
-on an artificially generated dataset containing 800 records
-and 20 symptom features.
+The application uses predefined rules to display
+general educational messages based on selected symptoms.
 
-The model generates illustrative symptom-pattern scores.
+It does not use machine learning or predict diseases.
 
 ### Limitations
 
-- The dataset is synthetic.
-- The model is not clinically validated.
+- The rules are for demonstration only.
 - The symptom list is incomplete.
-- Model scores are not calibrated probabilities.
 - The application cannot diagnose or treat diseases.
+- Its messages are not clinically validated.
 
 ### Privacy
 
