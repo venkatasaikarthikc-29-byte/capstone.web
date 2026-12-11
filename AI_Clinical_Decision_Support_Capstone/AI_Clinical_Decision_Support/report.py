@@ -1,11 +1,13 @@
 
+"""PDF report generation for CareLens educational demonstrations."""
+
 from io import BytesIO
 from xml.sax.saxutils import escape
 
+from reportlab.lib import colors
+from reportlab.lib.enums import TA_CENTER
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
-from reportlab.lib.enums import TA_CENTER
-from reportlab.lib import colors
 from reportlab.platypus import (
     SimpleDocTemplate,
     Paragraph,
@@ -15,7 +17,6 @@ from reportlab.platypus import (
 
 
 def make_pdf(symptoms, suggestions, flags):
-
     buffer = BytesIO()
 
     doc = SimpleDocTemplate(
@@ -64,58 +65,36 @@ def make_pdf(symptoms, suggestions, flags):
         spaceAfter=12
     )
 
-    story = []
-
-    # TITLE
-    story.append(
-        Paragraph("CareLens Assessment Report", title_style)
-    )
-
-    story.append(
+    story = [
+        Paragraph("CareLens Assessment Report", title_style),
         Paragraph(
             "Student Capstone Project | Educational Demonstration",
             ParagraphStyle(
-                "Subtitle",
+                "CareLensSubtitle",
                 parent=body_style,
                 alignment=TA_CENTER
             )
-        )
-    )
-
-    story.append(Spacer(1, 12))
-    story.append(HRFlowable(width="100%", color=colors.grey))
-    story.append(Spacer(1, 12))
-
-    # IMPORTANT NOTICE
-    story.append(
+        ),
+        Spacer(1, 12),
+        HRFlowable(width="100%", color=colors.grey),
+        Spacer(1, 12),
         Paragraph(
             "<b>Important Notice:</b> CareLens is an educational "
             "software demonstration. It is not a medical device, "
             "does not provide diagnoses, and is not a substitute "
             "for professional medical advice.",
             warning_style
-        )
-    )
-
-    # SELECTED SYMPTOMS
-    story.append(
+        ),
         Paragraph("Selected Symptoms", heading_style)
-    )
+    ]
 
     if symptoms:
         for symptom in symptoms:
-            story.append(
-                Paragraph(
-                    "&#8226; " + escape(str(symptom).replace("_", " ").title()),
-                    body_style
-                )
-            )
+            label = escape(str(symptom).replace("_", " ").title())
+            story.append(Paragraph("&#8226; " + label, body_style))
     else:
-        story.append(
-            Paragraph("No symptoms selected.", body_style)
-        )
+        story.append(Paragraph("No symptoms selected.", body_style))
 
-    # RULE-BASED GUIDANCE
     story.append(
         Paragraph("Rule-Based Educational Guidance", heading_style)
     )
@@ -123,20 +102,13 @@ def make_pdf(symptoms, suggestions, flags):
     if suggestions:
         for suggestion in suggestions:
             story.append(
-                Paragraph(
-                    "&#8226; " + escape(str(suggestion)),
-                    body_style
-                )
+                Paragraph("&#8226; " + escape(str(suggestion)), body_style)
             )
     else:
         story.append(
-            Paragraph(
-                "No normal guidance was generated.",
-                body_style
-            )
+            Paragraph("No normal guidance was generated.", body_style)
         )
 
-    # EMERGENCY WARNING SIGNS
     story.append(
         Paragraph("Emergency Warning Signs", heading_style)
     )
@@ -144,10 +116,7 @@ def make_pdf(symptoms, suggestions, flags):
     if flags:
         for flag in flags:
             story.append(
-                Paragraph(
-                    "&#8226; " + escape(str(flag)),
-                    body_style
-                )
+                Paragraph("&#8226; " + escape(str(flag)), body_style)
             )
     else:
         story.append(
@@ -157,37 +126,30 @@ def make_pdf(symptoms, suggestions, flags):
             )
         )
 
-    # FINAL DISCLAIMER
-    story.append(Spacer(1, 15))
-
-    story.append(
+    story.extend([
+        Spacer(1, 15),
         Paragraph(
             "<b>Healthcare Disclaimer:</b> If you may be experiencing "
             "a medical emergency, contact local emergency services "
             "or seek urgent medical care. Do not delay care to use "
             "this application.",
             warning_style
-        )
-    )
-
-    story.append(Spacer(1, 15))
-    story.append(HRFlowable(width="100%", color=colors.grey))
-    story.append(Spacer(1, 8))
-
-    story.append(
+        ),
+        Spacer(1, 15),
+        HRFlowable(width="100%", color=colors.grey),
+        Spacer(1, 8),
         Paragraph(
             "CareLens | Student Capstone Project | 2026",
             ParagraphStyle(
-                "Footer",
+                "CareLensFooter",
                 parent=body_style,
                 alignment=TA_CENTER,
                 textColor=colors.grey
             )
         )
-    )
+    ])
 
     doc.build(story)
-
     buffer.seek(0)
 
     return buffer.getvalue()
