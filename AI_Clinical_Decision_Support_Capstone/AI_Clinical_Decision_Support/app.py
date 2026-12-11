@@ -1,11 +1,9 @@
 
-from pathlib import Path
 import streamlit as st
 
 from safety import emergency_flags, RED_FLAGS
-from report import make_pdf
 from rule_engine import generate_suggestions
-
+from report import make_pdf
 from supabase_client import (
     get_supabase,
     restore_session,
@@ -14,189 +12,147 @@ from supabase_client import (
 )
 
 
-# =====================================================
+# ==========================================
 # PAGE CONFIGURATION
-# =====================================================
+# ==========================================
 
 st.set_page_config(
-    page_title="CareLens | Student Capstone",
+    page_title="CareLens",
     page_icon="🩺",
-    layout="wide",
-    initial_sidebar_state="expanded"
+    layout="wide"
 )
 
 
-# =====================================================
-# SYMPTOMS
-# =====================================================
-
-SYMPTOMS = [
-    "fever", "cough", "sore_throat", "runny_nose",
-    "sneezing", "itchy_eyes", "headache", "nausea",
-    "vomiting", "diarrhea", "stomach_pain", "body_ache",
-    "fatigue", "chills", "light_sensitivity", "dizziness",
-    "rash", "joint_pain", "loss_of_smell", "heartburn"
-]
-
-SYMPTOM_LABELS = {
-    symptom: symptom.replace("_", " ").title()
-    for symptom in SYMPTOMS
-}
-
-
-# =====================================================
-# SESSION STATE
-# =====================================================
-
-defaults = {
-    "user_id": None,
-    "user_email": None,
-    "access_token": None,
-    "refresh_token": None,
-    "last_result": None
-}
-
-for key, value in defaults.items():
-    if key not in st.session_state:
-        st.session_state[key] = value
-
-
-# =====================================================
+# ==========================================
 # CUSTOM CSS
-# =====================================================
+# ==========================================
 
 st.markdown("""
 <style>
 .stApp {
-    background: #f5f7fb;
+    background: #f5f8fc;
 }
 
 .block-container {
-    padding-top: 1.5rem;
-    max-width: 1250px;
+    max-width: 1150px;
+    padding-top: 2rem;
 }
 
 .hero {
-    padding: 30px;
-    border-radius: 18px;
-    background: linear-gradient(120deg, #102a43, #176b87);
+    background: linear-gradient(120deg, #123b5d, #176b87);
     color: white;
+    padding: 28px;
+    border-radius: 16px;
     margin-bottom: 20px;
 }
 
 .hero h1 {
     color: white;
-    font-size: 38px;
-    margin: 0;
+    font-size: 2.3rem;
 }
 
 .hero p {
-    color: #e1f2f7;
-    margin-top: 8px;
-    font-size: 16px;
+    color: #e6f3fa;
+    font-size: 1rem;
 }
 
-div[data-testid="stMetric"] {
-    background: white;
-    border: 1px solid #e5eaf0;
-    border-radius: 14px;
-    padding: 14px;
-}
-
-div.stButton > button {
-    border-radius: 10px;
-    font-weight: 600;
-}
-
-.warning-note {
+.notice {
     background: #fff4df;
-    padding: 14px;
+    color: #704500;
     border-left: 5px solid #e6a23c;
+    padding: 15px;
     border-radius: 8px;
-    color: #5d4515;
+    margin-bottom: 18px;
+}
+
+.result-card {
+    background: white;
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid #e1e8f0;
+    margin-bottom: 12px;
+}
+
+.small-muted {
+    color: #64748b;
+    font-size: 0.9rem;
 }
 </style>
 """, unsafe_allow_html=True)
 
 
-# =====================================================
-# HEADER
-# =====================================================
+# ==========================================
+# SESSION STATE
+# ==========================================
 
-st.markdown("""
-<div class="hero">
-    <h1>🩺 CareLens</h1>
-    <p>
-        Rule-based symptom guidance ·
-        Student capstone demonstration
-    </p>
-</div>
-""", unsafe_allow_html=True)
+DEFAULTS = {
+    "user_id": None,
+    "user_email": None,
+    "access_token": None,
+    "refresh_token": None,
+    "last_result": None,
+    "auth_message": None
+}
 
-st.warning(
-    "EDUCATIONAL DEMO ONLY — CareLens is not a medical device. "
-    "It cannot diagnose, rule out, or treat disease. "
-    "Its predefined rules provide general educational messages only. "
-    "Never use its output to make healthcare decisions."
-)
+for key, value in DEFAULTS.items():
+    if key not in st.session_state:
+        st.session_state[key] = value
 
 
-# =====================================================
-# SUPABASE CONNECTION
-# =====================================================
+# ==========================================
+# SUPABASE CONNECTION AND SESSION RESTORE
+# ==========================================
 
 supabase = get_supabase()
 
-if supabase is not None:
-    if (
-        st.session_state.access_token
-        and st.session_state.refresh_token
-    ):
-        try:
-            restored_session = restore_session(
-                supabase,
-                st.session_state.access_token,
-                st.session_state.refresh_token
-            )
+if (
+    supabase is not None
+    and st.session_state.access_token
+    and st.session_state.refresh_token
+):
+    restored = restore_session(
+        supabase,
+        st.session_state.access_token,
+        st.session_state.refresh_token
+    )
 
-            if restored_session:
-                st.session_state.user_id = restored_session.user.id
-                st.session_state.user_email = restored_session.user.email
-                st.session_state.access_token = restored_session.access_token
-                st.session_state.refresh_token = restored_session.refresh_token
-            else:
-                st.session_state.user_id = None
-                st.session_state.user_email = None
-                st.session_state.access_token = None
-                st.session_state.refresh_token = None
-
-        except Exception:
-            st.session_state.user_id = None
-            st.session_state.user_email = None
-            st.session_state.access_token = None
-            st.session_state.refresh_token = None
+    if restored and restored.user:
+        st.session_state.user_id = str(restored.user.id)
+        st.session_state.user_email = restored.user.email
+        if restored.access_token:
+            st.session_state.access_token = restored.access_token
+        if restored.refresh_token:
+            st.session_state.refresh_token = restored.refresh_token
+    else:
+        st.session_state.user_id = None
+        st.session_state.user_email = None
+        st.session_state.access_token = None
+        st.session_state.refresh_token = None
 
 
-# =====================================================
+# ==========================================
 # AUTHENTICATION HELPERS
-# =====================================================
+# ==========================================
 
-def save_login_session(response):
-    """Store the authenticated user's session."""
+def store_login_session(auth_response):
+    """Store tokens and user details after successful login."""
 
-    if not response.user or not response.session:
+    session = getattr(auth_response, "session", None)
+    user = getattr(auth_response, "user", None)
+
+    if session is None or user is None:
         return False
 
-    st.session_state.user_id = response.user.id
-    st.session_state.user_email = response.user.email
-    st.session_state.access_token = response.session.access_token
-    st.session_state.refresh_token = response.session.refresh_token
+    st.session_state.user_id = str(user.id)
+    st.session_state.user_email = user.email
+    st.session_state.access_token = session.access_token
+    st.session_state.refresh_token = session.refresh_token
 
     return True
 
 
 def logout():
-    """Sign out and clear local session state."""
+    """Clear the local login session."""
 
     try:
         if supabase is not None:
@@ -204,208 +160,220 @@ def logout():
     except Exception:
         pass
 
-    st.session_state.user_id = None
-    st.session_state.user_email = None
-    st.session_state.access_token = None
-    st.session_state.refresh_token = None
-    st.session_state.last_result = None
+    for key, value in DEFAULTS.items():
+        st.session_state[key] = value
 
     st.rerun()
 
 
-# =====================================================
-# SIDEBAR AND LOGIN
-# =====================================================
+# ==========================================
+# HEADER
+# ==========================================
 
-with st.sidebar:
+st.markdown("""
+<div class="hero">
+    <h1>🩺 CareLens</h1>
+    <p>Rule-based symptom guidance · Student capstone demonstration</p>
+</div>
+""", unsafe_allow_html=True)
 
-    st.title("🩺 CareLens Menu")
+st.markdown("""
+<div class="notice">
+<b>EDUCATIONAL DEMO ONLY</b> — CareLens is not a medical device.
+It cannot diagnose, rule out, or treat disease. Its predefined
+rules provide general educational messages only. Never use its
+output to make healthcare decisions.
+</div>
+""", unsafe_allow_html=True)
 
-    if supabase is None:
 
-        st.error(
-            "Supabase is not configured. "
-            "Assessment history and database saving are unavailable."
-        )
+# ==========================================
+# CHECK SUPABASE CONNECTION
+# ==========================================
 
-    elif st.session_state.user_id is None:
+if supabase is None:
+    st.error(
+        "Supabase connection is unavailable. "
+        "Check your Streamlit Cloud Secrets."
+    )
+    st.stop()
 
-        st.subheader("Account Login")
 
-        auth_mode = st.radio(
-            "Select account action",
-            ["Login", "Sign up"]
-        )
+# ==========================================
+# LOGIN / SIGNUP PAGE
+# ==========================================
 
-        with st.form("authentication_form"):
+if not st.session_state.user_id:
 
-            email = st.text_input(
-                "Email address",
-                placeholder="Enter your email"
-            )
+    st.subheader("🔐 Account Access")
 
-            password = st.text_input(
-                "Password",
-                type="password",
-                placeholder="Enter your password"
-            )
-
-            submitted = st.form_submit_button(
-                auth_mode,
-                use_container_width=True
-            )
-
-        if submitted:
-
-            if not email.strip() or not password:
-                st.error("Please enter both email and password.")
-
-            elif auth_mode == "Sign up" and len(password) < 6:
-                st.error("Password must contain at least 6 characters.")
-
-            else:
-                try:
-
-                    if auth_mode == "Sign up":
-
-                        response = supabase.auth.sign_up({
-                            "email": email.strip(),
-                            "password": password
-                        })
-
-                        if response.session:
-                            if save_login_session(response):
-                                st.success("Account created and logged in!")
-                                st.rerun()
-
-                        elif response.user:
-                            st.success(
-                                "Account created. Check your email "
-                                "for the confirmation link. "
-                                "After verification, return and log in."
-                            )
-
-                        else:
-                            st.error("Account creation was unsuccessful.")
-
-                    else:
-
-                        response = supabase.auth.sign_in_with_password({
-                            "email": email.strip(),
-                            "password": password
-                        })
-
-                        if save_login_session(response):
-                            st.success("Login successful!")
-                            st.rerun()
-
-                        else:
-                            st.error(
-                                "Login unsuccessful. "
-                                "Please check your account credentials."
-                            )
-
-                except Exception as e:
-
-                    error_message = str(e).lower()
-
-                    if "invalid login credentials" in error_message:
-                        st.error(
-                            "Invalid email or password. "
-                            "Check your credentials and email verification."
-                        )
-
-                    elif "email not confirmed" in error_message:
-                        st.error(
-                            "Please verify your email before logging in."
-                        )
-
-                    else:
-                        st.error(f"Authentication error: {e}")
-
-    else:
-
-        st.success("Account connected")
-
-        st.write(
-            f"Logged in as: {st.session_state.user_email}"
-        )
-
-        if st.button("Logout", use_container_width=True):
-            logout()
-
-    st.divider()
-
-    page = st.radio(
-        "Navigation",
-        [
-            "Symptom Checker",
-            "Assessment History",
-            "About Project"
-        ]
+    auth_mode = st.radio(
+        "Choose an option",
+        ["Login", "Create Account"],
+        horizontal=True
     )
 
+    with st.form("authentication_form"):
+        email = st.text_input(
+            "Email address",
+            placeholder="Enter your email"
+        )
 
-# =====================================================
+        password = st.text_input(
+            "Password",
+            type="password",
+            placeholder="Enter your password"
+        )
+
+        submit = st.form_submit_button(
+            "Continue",
+            use_container_width=True,
+            type="primary"
+        )
+
+    if submit:
+        if not email.strip() or not password:
+            st.warning("Please enter both email and password.")
+
+        else:
+            try:
+                if auth_mode == "Login":
+                    response = supabase.auth.sign_in_with_password({
+                        "email": email.strip(),
+                        "password": password
+                    })
+
+                    if store_login_session(response):
+                        st.success("Login successful!")
+                        st.rerun()
+                    else:
+                        st.error(
+                            "Login response did not contain a session. "
+                            "Please check your email confirmation and account."
+                        )
+
+                else:
+                    response = supabase.auth.sign_up({
+                        "email": email.strip(),
+                        "password": password
+                    })
+
+                    if store_login_session(response):
+                        st.success("Account created and logged in!")
+                        st.rerun()
+                    else:
+                        st.info(
+                            "Account creation submitted. "
+                            "If email confirmation is enabled, verify your "
+                            "email first, then return here and log in."
+                        )
+
+            except Exception as e:
+                st.error(f"Authentication failed: {e}")
+
+    st.stop()
+
+
+# ==========================================
+# LOGGED-IN USER MENU
+# ==========================================
+
+st.sidebar.title("🩺 CareLens Menu")
+
+st.sidebar.success("Account connected")
+
+st.sidebar.write(
+    f"Logged in as: {st.session_state.user_email}"
+)
+
+page = st.sidebar.radio(
+    "Navigation",
+    [
+        "Symptom Checker",
+        "Assessment History",
+        "About Project"
+    ]
+)
+
+if st.sidebar.button("Logout", use_container_width=True):
+    logout()
+
+
+# ==========================================
 # SYMPTOM CHECKER
-# =====================================================
+# ==========================================
 
 if page == "Symptom Checker":
 
+    st.title("🩺 CareLens")
+    st.caption(
+        "Rule-based symptom guidance · Student capstone demonstration"
+    )
+
     st.subheader("1. Select symptoms")
 
-    st.caption(
+    st.write(
         "Select only symptoms you are currently experiencing. "
         "This limited list is intended for software demonstration."
     )
 
-    selected_labels = st.multiselect(
-        "Choose symptoms",
-        options=[
-            SYMPTOM_LABELS[s]
-            for s in SYMPTOMS
-        ]
-    )
-
-    selected = [
-        s for s in SYMPTOMS
-        if SYMPTOM_LABELS[s] in selected_labels
+    SYMPTOMS = [
+        "fever",
+        "cough",
+        "sore_throat",
+        "runny_nose",
+        "sneezing",
+        "itchy_eyes",
+        "headache",
+        "nausea",
+        "vomiting",
+        "diarrhea",
+        "stomach_pain",
+        "body_ache",
+        "fatigue",
+        "chills",
+        "light_sensitivity",
+        "dizziness",
+        "rash",
+        "joint_pain",
+        "loss_of_smell",
+        "heartburn"
     ]
+
+    selected = st.multiselect(
+        "Choose your current symptoms",
+        options=SYMPTOMS,
+        format_func=lambda x: x.replace("_", " ").title()
+    )
 
     st.divider()
 
-    # -------------------------------------------------
-    # EMERGENCY WARNING SCREEN
-    # -------------------------------------------------
+    # --------------------------------------
+    # EMERGENCY SCREENING
+    # --------------------------------------
 
     st.subheader("2. Emergency warning-sign screen")
 
-    st.markdown(
-        "If any of the following are happening now, "
-        "seek emergency medical help immediately. "
-        "Do not wait for an application result."
+    st.error(
+        "If any of the following are happening now, seek emergency "
+        "medical help immediately. Do not wait for an application result."
     )
 
-    red_selected = st.multiselect(
-        "Select any warning signs present",
+    selected_emergency_keys = st.multiselect(
+        "Select any warning signs that are happening now",
         options=list(RED_FLAGS.keys()),
         format_func=lambda x: RED_FLAGS[x]
     )
 
-    flags = emergency_flags(red_selected)
-
-    if flags:
-        st.error(
-            "Potential emergency warning signs selected: "
-            + ", ".join(flags)
-            + ". Seek emergency care now or contact local emergency services."
-        )
+    flags = emergency_flags(selected_emergency_keys)
 
     st.divider()
 
-    # -------------------------------------------------
-    # RULE-BASED ASSESSMENT
-    # -------------------------------------------------
+    # --------------------------------------
+    # ANALYSIS BUTTON
+    # --------------------------------------
+
+    st.subheader("3. Assessment")
 
     if st.button(
         "Analyze Selected Symptoms",
@@ -414,7 +382,6 @@ if page == "Symptom Checker":
     ):
 
         if flags:
-
             st.session_state.last_result = {
                 "symptoms": selected,
                 "suggestions": [],
@@ -422,274 +389,236 @@ if page == "Symptom Checker":
             }
 
             st.error(
-                "Assessment stopped: emergency warning signs "
-                "take priority over normal guidance."
+                "Emergency warning signs selected. "
+                "Normal symptom guidance has been stopped. "
+                "Seek emergency medical help immediately."
             )
 
         elif not selected:
-
             st.warning("Please select at least one symptom.")
 
         else:
+            suggestions = generate_suggestions(selected)
+
+            st.session_state.last_result = {
+                "symptoms": selected,
+                "suggestions": suggestions,
+                "flags": []
+            }
 
             try:
-
-                # Generate rule-based educational guidance
-                suggestions = generate_suggestions(selected)
-
-                st.session_state.last_result = {
-                    "symptoms": selected,
-                    "suggestions": suggestions,
-                    "flags": []
-                }
-
-                # -------------------------------------
-                # SAVE TO SUPABASE
-                # -------------------------------------
-
-                if supabase is None:
-
-                    st.warning(
-                        "Assessment completed, but Supabase is not "
-                        "configured. This record was not saved."
-                    )
-
-                elif st.session_state.user_id is None:
-
-                    st.warning(
-                        "Assessment completed, but you are not logged in. "
-                        "Please log in to save this assessment."
-                    )
-
-                else:
-
-                    try:
-
-                        save_assessment(
-                            supabase,
-                            st.session_state.user_id,
-                            selected,
-                            suggestions,
-                            []
-                        )
-
-                        st.success(
-                            "Assessment saved successfully to Supabase!"
-                        )
-
-                    except Exception as e:
-
-                        st.error(
-                            f"Assessment could not be saved: {e}"
-                        )
-
-                st.success(
-                    "Rule-based demonstration completed!"
+                saved_records = save_assessment(
+                    supabase,
+                    st.session_state.user_id,
+                    selected,
+                    suggestions,
+                    []
                 )
 
+                if saved_records:
+                    st.success(
+                        "Assessment saved successfully to Supabase!"
+                    )
+
             except Exception as e:
+                st.error(f"Assessment could not be saved: {e}")
 
-                st.error(f"Assessment error: {e}")
+            st.success("Rule-based assessment completed!")
 
-    # -------------------------------------------------
-    # ASSESSMENT OUTPUT
-    # -------------------------------------------------
+    # --------------------------------------
+    # DISPLAY LATEST RESULT
+    # --------------------------------------
 
     result = st.session_state.last_result
 
     if result:
 
         st.divider()
-        st.subheader("3. Assessment Output")
+        st.subheader("Assessment Output")
 
         if result["flags"]:
-
             st.error(
-                "No normal guidance was generated because "
-                "emergency warning signs were selected."
+                "Emergency warning signs were selected. "
+                "CareLens has stopped normal guidance. "
+                "Seek emergency medical help immediately."
             )
 
-            st.write("Warning signs:", ", ".join(result["flags"]))
+            for flag in result["flags"]:
+                st.write(f"⚠️ {flag}")
 
-        elif result["suggestions"]:
-
+        else:
             st.info(
                 "These messages are generated using predefined rules. "
                 "They are not ML predictions, diagnoses, or disease probabilities."
             )
 
             for suggestion in result["suggestions"]:
-                st.write("•", suggestion)
+                st.markdown(f"- {suggestion}")
 
-            st.markdown(
-                "**Selected symptom inputs:** "
-                + ", ".join(
-                    SYMPTOM_LABELS[s]
-                    for s in result["symptoms"]
-                )
-            )
+        readable_symptoms = [
+            str(x).replace("_", " ").title()
+            for x in result["symptoms"]
+        ]
 
-            st.markdown("""
-            <div class="warning-note">
-                <b>Important:</b> This application is not clinically
-                validated. Discuss persistent, worsening, or concerning
-                symptoms with a qualified healthcare professional.
-            </div>
-            """, unsafe_allow_html=True)
+        st.markdown(
+            "**Selected symptom inputs:** "
+            + (", ".join(readable_symptoms) if readable_symptoms else "None")
+        )
 
-        # ---------------------------------------------
-        # PDF REPORT
-        # ---------------------------------------------
+        st.warning(
+            "This application is not clinically validated. Discuss "
+            "persistent, worsening, or concerning symptoms with a "
+            "qualified healthcare professional."
+        )
+
+        # ----------------------------------
+        # PDF DOWNLOAD
+        # ----------------------------------
 
         try:
-
-            pdf = make_pdf(
+            pdf_data = make_pdf(
                 result["symptoms"],
                 result["suggestions"],
                 result["flags"]
             )
 
             st.download_button(
-                "📄 Download Assessment PDF",
-                data=pdf,
-                file_name="carelens_assessment.pdf",
+                label="📄 Download Assessment Report",
+                data=pdf_data,
+                file_name="CareLens_Assessment_Report.pdf",
                 mime="application/pdf",
                 use_container_width=True
             )
 
         except Exception as e:
+            st.error(f"PDF generation failed: {e}")
 
-            st.warning(f"PDF generation failed: {e}")
 
-
-# =====================================================
+# ==========================================
 # ASSESSMENT HISTORY
-# =====================================================
+# ==========================================
 
 elif page == "Assessment History":
 
-    st.subheader("Assessment History")
+    st.title("📋 Assessment History")
 
-    if supabase is None:
-
-        st.info(
-            "Configure Supabase to enable persistent assessment history."
-        )
-
-    elif st.session_state.user_id is None:
-
-        st.info(
-            "Please log in to view your saved assessment history."
-        )
-
-    else:
-
-        try:
-
-            records = get_history(
-                supabase,
-                st.session_state.user_id
-            )
-
-            if records:
-
-                st.success(
-                    f"{len(records)} assessment record(s) found."
-                )
-
-                for item in records:
-
-                    with st.expander(
-                        f"Assessment · {item.get('created_at', '')}"
-                    ):
-
-                        st.write(
-                            "Symptoms:",
-                            ", ".join(item.get("symptoms") or [])
-                        )
-
-                        st.write(
-                            "Guidance:",
-                            item.get("suggestions") or []
-                        )
-
-                        st.write(
-                            "Emergency warning signs:",
-                            item.get("emergency_flags") or []
-                        )
-
-            else:
-
-                st.info("No saved assessments found.")
-
-        except Exception as e:
-
-            st.error(
-                f"Could not load assessment history: {e}"
-            )
-
-
-# =====================================================
-# ABOUT PROJECT
-# =====================================================
-
-else:
-
-    st.subheader("About CareLens")
-
-    st.markdown("""
-### Project Overview
-
-CareLens is a student capstone demonstration built
-using Python, Streamlit and Supabase.
-
-### Technology Stack
-
-- Python
-- Streamlit
-- Rule-Based Guidance Engine
-- Supabase Authentication
-- Supabase PostgreSQL
-- ReportLab PDF Generation
-
-### Assessment Method
-
-The application uses predefined rules to display
-general educational messages based on selected symptoms.
-
-It does not use machine learning or predict diseases.
-
-### Limitations
-
-- The rules are for demonstration only.
-- The symptom list is incomplete.
-- The application cannot diagnose or treat diseases.
-- Its messages are not clinically validated.
-
-### Privacy
-
-Do not enter real patient-identifying information.
-Use synthetic demonstration records and test accounts.
-
-### Emergency Notice
-
-If someone experiences severe or rapidly worsening symptoms,
-contact local emergency services or visit the nearest emergency department.
-""")
-
-    st.info(
-        "CareLens is an educational software demonstration, "
-        "not a medical device."
+    st.write(
+        "Your latest saved assessments are displayed below."
     )
 
+    try:
+        history = get_history(
+            supabase,
+            st.session_state.user_id
+        )
 
-# =====================================================
+        if not history:
+            st.info("No saved assessments found.")
+
+        else:
+            st.success(
+                f"{len(history)} saved assessment(s) found."
+            )
+
+            for index, record in enumerate(history, start=1):
+
+                created_at = record.get("created_at", "Date unavailable")
+
+                with st.expander(
+                    f"Assessment {index} · {created_at}",
+                    expanded=(index == 1)
+                ):
+
+                    symptoms = record.get("symptoms") or []
+                    suggestions = record.get("suggestions") or []
+                    flags = record.get("emergency_flags") or []
+
+                    st.markdown("**Selected Symptoms**")
+
+                    if symptoms:
+                        for symptom in symptoms:
+                            st.write(
+                                "• " + str(symptom).replace("_", " ").title()
+                            )
+                    else:
+                        st.write("No symptoms recorded.")
+
+                    st.markdown("**Educational Guidance**")
+
+                    if suggestions:
+                        for suggestion in suggestions:
+                            if isinstance(suggestion, dict):
+                                suggestion = suggestion.get(
+                                    "message",
+                                    str(suggestion)
+                                )
+                            st.write(f"• {suggestion}")
+                    else:
+                        st.write("No normal guidance recorded.")
+
+                    st.markdown("**Emergency Warning Signs**")
+
+                    if flags:
+                        for flag in flags:
+                            st.write(f"⚠️ {flag}")
+                    else:
+                        st.write("None selected.")
+
+    except Exception as e:
+        st.error(f"Could not load assessment history: {e}")
+
+
+# ==========================================
+# ABOUT PROJECT
+# ==========================================
+
+elif page == "About Project":
+
+    st.title("ℹ️ About CareLens")
+
+    st.markdown("""
+    ### Project Overview
+
+    CareLens is a student capstone educational software demonstration
+    that shows a simple rule-based symptom guidance workflow.
+
+    ### Technologies Used
+
+    - Python
+    - Streamlit
+    - Supabase Authentication
+    - Supabase PostgreSQL
+    - ReportLab PDF generation
+
+    ### Main Features
+
+    - User registration and login
+    - Symptom selection
+    - Emergency warning-sign screening
+    - Predefined rule-based educational messages
+    - Assessment storage in Supabase
+    - Personal assessment history
+    - PDF report download
+
+    ### System Limitations
+
+    CareLens does not use a trained ML model. It does not diagnose,
+    predict diseases, estimate disease probabilities, or recommend
+    treatment. It is not clinically validated and must not be used
+    to make healthcare decisions.
+    """)
+
+
+# ==========================================
 # FOOTER
-# =====================================================
+# ==========================================
 
 st.divider()
 
-st.caption(
+st.markdown(
+    "<div style='text-align:center;color:#64748b;'>"
     "© 2026 CareLens | Student Capstone Project | "
     "Educational Demonstration Only"
+    "</div>",
+    unsafe_allow_html=True
 )
